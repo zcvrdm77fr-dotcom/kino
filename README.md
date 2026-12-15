@@ -1,6 +1,6 @@
 # Kino
 
-A Finnish movie and series browser for static hosting. The regular site starts at [index.html](index.html) and the edition without FastFishin redirects starts at [maxfast/index.html](maxfast/index.html).
+A Finnish movie and series browser on [GitHub Pages](https://zcvrdm77fr-dotcom.github.io/kino/). The regular site starts at [index.html](index.html) and the edition without FastFishin redirects starts at [maxfast/index.html](maxfast/index.html).
 
 ## Run locally
 
@@ -16,8 +16,8 @@ Open [localhost:8080](http://localhost:8080/). The website needs no build or API
 
 ## Editions
 
-- [Kino](https://zcvrdm77fr-dotcom.github.io/diskdelta/) announces a same-tab visit to FastFishin on every second regular click. The first click works normally. The bar shows when the next click leads to FastFishin. Back returns to Kino. The count is stored per tab, and the destination is fixed with no query or title data appended.
-- [Maxfast](https://zcvrdm77fr-dotcom.github.io/diskdelta/maxfast/) loads the same catalog and player without the FastFishin notice, click handler or redirect. The **Ilman ohjauksia** link always leads directly to this edition. Both editions share the local watchlist.
+- [Kino](https://zcvrdm77fr-dotcom.github.io/kino/) announces a same-tab visit to FastFishin on every second regular click. The first click works normally. The bar shows when the next click leads to FastFishin. Back returns to Kino. The count is stored per tab, and the destination is fixed with no query or title data appended.
+- [Maxfast](https://zcvrdm77fr-dotcom.github.io/kino/maxfast/) loads the same catalog and player without the FastFishin notice, click handler or redirect. The **Ilman ohjauksia** link always leads directly to this edition. Both editions share the local watchlist.
 - The counter ignores clicks inside media players, modifier clicks, synthetic events and the notice itself. The browser handles interactions inside third-party players independently from Kino.
 
 ## Use
@@ -28,9 +28,9 @@ Append `#nimike/<catalog-id>` to either URL to open an existing title. These lin
 - On a series, use the built-in episode picker or choose a specific episode from the guide. The season and episode fields in the series details also work when a guide cannot be loaded.
 - If a title has no known identifier, pick the right result by title and year or enter an IMDb title ID or numeric TMDB ID. **Vaihda tunniste** lets you fix a mismatch. Overrides are saved only in the current browser.
 
-- Choose [Ilmaiset](https://zcvrdm77fr-dotcom.github.io/diskdelta/#ilmaiset) for films and episodes with embedded players. Select **Katso ilmaiseksi** for a film or choose a season and episode. Each of these players links to its original service in case playback is restricted.
+- Choose [Ilmaiset](https://zcvrdm77fr-dotcom.github.io/kino/#ilmaiset) for films and episodes with embedded players. Select **Katso ilmaiseksi** for a film or choose a season and episode. Each of these players links to its original service in case playback is restricted.
 - Browse **Elokuvat** and **Sarjat** by genre, provider or viewing method. Choose **Ilmaiset** to limit results to the original free collection. **Arvo** picks a title from the filtered list.
-- [Ilmaisia sarjoja](https://zcvrdm77fr-dotcom.github.io/diskdelta/#jaksot) shows series with at least one embedded episode. Episode counts apply to Kino. More episodes may be available on the provider’s page. Availability varies by service.
+- [Ilmaisia sarjoja](https://zcvrdm77fr-dotcom.github.io/kino/#jaksot) shows series with at least one embedded episode. Episode counts apply to Kino. More episodes may be available on the provider’s page. Availability varies by service.
 - Press `/` to search by title. The local catalog also matches original titles, directors and cast where available. Press Escape to close the player or clear the search.
 - Use **Lisää listalle** to save films and series. The watchlist, last opened episodes and Blender playback positions are stored locally in the current browser.
 
@@ -57,4 +57,4 @@ Both editions load VidSrc in a standard cross-origin iframe when selected. The p
 
 ## Publish
 
-[GitHub Pages settings](https://github.com/zcvrdm77fr-dotcom/kino/settings/pages) should serve the root of `main` using **Deploy from a branch**. All asset references are relative. The two entry points use the same assets and work under a project subdirectory.
+[GitHub Pages settings](https://github.com/zcvrdm77fr-dotcom/kino/settings/pages) serve the root of `gh-pages` using **Deploy from a branch**. Develop on `main` and fast-forward `gh-pages` to the tested commit when publishing. All asset references are relative. The two entry points use the same assets and work under a project subdirectory.

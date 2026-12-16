@@ -23,8 +23,9 @@ function icon(k) {
 $$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const genres=['Toiminta','Seikkailu','Scifi','Trilleri','Komedia','Kauhu','Draama','Rikos','Romantiikka','Animaatio','Fantasia','Dokumentti','Sota','Perhe','Mysteeri','Historia','Urheilu','Elämäkerta','Lännenelokuva','Musiikki','Musikaali','Reality-TV','Game-Show','Lyhytelokuva'];
 $('#genrelist').innerHTML=genres.map(g=>'<a href="#genre/'+g+'">'+g+'</a>').join('');
-const slides=['tt7631058','tt15239678','tt15599734','tt16311594','tt1877830','tt12042730'];
+const slides=['tm3004276','tt7631058','tt15239678','tt15599734','tt16311594','tt1877830','tt12042730'];
 const blurbs={
+  tm3004276:'Viisi vuotta Thanoksen napsautuksen jälkeen Kostajat saavat mahdollisuuden tuoda kadonneet takaisin. Encore-versiossa on uusi värimäärittely ja lisäkohtauksia, jotka pohjustavat Avengers: Doomsdayta.',
   tt7631058:'Galadriel ei suostu uskomaan, että Sauron on poissa. Samaan aikaan taivaalta putoaa muukalainen, jonka saapuminen muuttaa kahden nuoren karvajalan elämän.',
   tt15599734:'Uzi on kapinallinen työläisrobotti jäisellä Copper 9 -planeetalla. Kun se ystävystyy tuhoajadrooni N:n kanssa, kaksikko alkaa selvittää siirtokunnan synkkiä salaisuuksia.',
   tt15239678:'Paul Atreides liittyy Chanin ja fremenien riveihin kostaakseen perheensä tuhon. Arrakisin aavikolla hänen on valittava rakkauden ja koko maailmankaikkeuden tulevaisuuden välillä.',
@@ -47,8 +48,17 @@ const blurbs={
   fi107867:'Lapin tuntureilla nuori Pirita turvautuu šamaanin apuun saadakseen miehensä rakkauden takaisin. Toiveella on hirvittävä hinta.'
 };
 elonet[0].alias='The Unknown Soldier';
-// These film names are shared by different releases. Follow the linked Areena film.
+// Keep alternate cuts separate and match ambiguous titles to the linked release.
 const releaseInfo={
+  tm3004276:{
+    title:'Avengers Endgame: Encore',alias:'Endgame Encore',min:188,age:'12',
+    director:'Anthony Russo, Joe Russo',
+    cast:'Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson, Jeremy Renner',
+    background:'https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a037b3-3b6a-7b4c-88b4-61d965fcd570/compose?format=webp&width=2560',
+    logo:'https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/01a037b3-3504-7c67-9f3d-9b79ebf8348d/trim?format=webp&width=2560',
+    watch:[['Disney Plus','Tilaus','https://www.disneyplus.com/fi-fi/browse/entity-28e07482-7213-4ce6-94ca-bd195963ca81']],
+    featuredOffer:'Katso Disney+:ssa'
+  },
   tm449046:{year:2023,alias:'Family Time',rating:null,art:null},
   tm98935:{year:1961,alias:null,rating:null,art:null,genres:['Lyhytelokuva']},
   tm108907:{year:1955}
@@ -74,7 +84,7 @@ for(const m of listById.values()){
   if(titleIds[m.id])imdbIndex.set(titleIds[m.id],m);
 }
 const pick=xs=>xs.split(' ').map(byId).filter(Boolean);
-const popular=pick('tt1877830 tt0816692 tt6263850 tt16311594 tt9362722 tt15398776 tt10366206 tt12042730 tt1856101 tt1745960 tt1375666 tt1630029 tt15239678 tt12037194 tt7286456 tt5950044 tt1160419 tt9603208');
+const popular=pick('tm3004276 tt1877830 tt0816692 tt6263850 tt16311594 tt9362722 tt15398776 tt10366206 tt12042730 tt1856101 tt1745960 tt1375666 tt1630029 tt15239678 tt12037194 tt7286456 tt5950044 tt1160419 tt9603208');
 const uniq=arr=>[...new Map(arr.map(m=>[m.id,m])).values()];
 const seriesPicks=pick('tt0903747 tt4574334 tt7631058 tt3581920 tt1190634 tt0944947 tt13443470 tt0773262 tt10919420 tt8111088 tt7587890 tt14452776 tt9813792 tt1520211 tt15435876');
 const watchNow=pick('tm244343 ts34610 tm1931328 tt7631058 tt15599734 tm1366985 ts55787 tt27610198 ts53645 tm145587 ts86976 tt0472566 tm155112 tv1487092 ts41281 tt11846996 tt0079944 fi113528').filter(free);
@@ -118,8 +128,8 @@ const rating=m=>Number(m.rating)>0?'<span class="rating" title="IMDb">'+icon('st
 const metahub=(m,type)=>'https://images.metahub.space/'+type+'/'+(type==='poster'?'small':'medium')+'/'+m.id+'/img';
 const poster=m=>m.vod||m.finna?'https://api.finna.fi/Cover/Show?source=Solr&id=kavi.elonet_elokuva_'+(m.finna||m.id.slice(2))+'&index=0&size=medium':
   m.still||(!m.art&&m.yi?'https://img.img-cdn.yle.fi/f_jpg,crop_limit,w_480,h_480/'+m.yi:m.art?'https://images.justwatch.com/poster/'+m.art+'/s332':metahub(m,'poster'));
-const scene=m=>m.id==='tt15239678'?'https://image.tmdb.org/t/p/w1280/87IVlclAfWL6mdicU1DDuxdwXwe.jpg':
-  m.still||(m.yi?'https://img.img-cdn.yle.fi/f_jpg,crop_limit,w_960,h_960/'+m.yi:m.id.startsWith('tt')?metahub(m,'background'):poster(m));
+const scene=m=>m.background||(m.id==='tt15239678'?'https://image.tmdb.org/t/p/w1280/87IVlclAfWL6mdicU1DDuxdwXwe.jpg':
+  m.still||(m.yi?'https://img.img-cdn.yle.fi/f_jpg,crop_limit,w_960,h_960/'+m.yi:m.id.startsWith('tt')?metahub(m,'background'):poster(m)));
 function meta(m){
   const age=m.age?'<span class="age">'+(m.age==='S'?'S':'K-'+attr(m.age))+'</span>':'';
   return '<div class="meta">'+[rating(m),m.year,m.series?'Sarja':runtime(m.min),attr(m.genres.slice(0,2).join(', '))].filter(Boolean).join('<span class="sep"></span>')+age+'</div>';
@@ -161,15 +171,22 @@ document.addEventListener('error',e=>{
   }
   if(img.classList.contains('movie-logo'))img.replaceWith(document.createTextNode(img.alt));
   else if(img.classList.contains('backdrop')&&!img.dataset.retry){
-    img.dataset.retry='1';img.src=metahub(byId(slides[slide]),'background');
+    const m=byId(slides[slide]);
+    img.dataset.retry='1';img.src=m.background?poster(m):metahub(m,'background');
   } else img.remove();
 },true);
+function featuredLink(m){
+  const url=m.watch?.[0]?.[2];
+  return m.featuredOffer&&url?external(url,icon('play')+attr(m.featuredOffer),'btn primary'):'';
+}
 function hero(){
   const m=byId(slides[slide]), cls=m.id==='tt15239678'?'dune':m.id==='tt7631058'?'rings':'';
+  const provider=featuredLink(m);
+  const action=provider?'Tiedot':icon('play')+(!free(m)?'Katso':m.series?'Katso jaksot':'Katso nyt');
   return `<div class="art ${cls}"><img fetchpriority="high" class="backdrop" alt="" src="${cls==='rings'?metahub(m,'background'):scene(m)}" ></div>
-  <div class="hero-copy"><h1 class="${cls}"><img class="movie-logo" alt="${attr(m.title)}" src="${metahub(m,'logo')}"></h1>
+  <div class="hero-copy"><h1 class="${cls}"><img class="movie-logo" alt="${attr(m.title)}" src="${attr(m.logo||metahub(m,'logo'))}"></h1>
     ${meta(m)}<p class="synopsis">${attr(blurbs[m.id])}</p>
-    <div class="actions"><button class="btn primary" data-open="${m.id}">${free(m)?icon('play')+(m.series?'Katso jaksot':'Katso nyt'):icon('play')+'Katso'}</button>${listButton(m)}</div>
+    <div class="actions">${provider}<button class="btn${provider?'':' primary'}" data-open="${m.id}">${action}</button>${provider?'':listButton(m)}</div>
   </div>
   <div class="slider"><div class="dots">${slides.map((id,i)=>`<button data-slide="${i}" class="${slide===i?'active':''}" aria-label="${attr(label(byId(id)))}" aria-pressed="${slide===i}"></button>`).join('')}</div>
     <button class="circle" data-slide="prev" aria-label="Edellinen poiminta">${icon('left')}</button>
@@ -465,7 +482,10 @@ modal.addEventListener('change',e=>{
   $('#episode-panel').innerHTML=episodePanel(m);
   $('#season')?.focus({preventScroll:true});
 });
+const alternateCuts={tm3004276:'tt4154796',tt4154796:'tm3004276'};
 function details(m){
+  const provider=featuredLink(m);
+  const other=byId(alternateCuts[m.id]);
   const play=free(m)&&!m.series?`<button class="btn primary" data-play="${m.id}">${icon('play')}${progress[m.id]?.time?'Jatka katselua':'Katso ilmaiseksi'}</button>`:'';
   const trailer=m.trailer?`<button class="textlink preview" data-trailer="${m.id}">${icon('play')}Traileri</button>`:'';
   const episodeBlock=m.series?'<section id="episode-panel">'+episodePanel(m)+'</section>':'';
@@ -479,13 +499,15 @@ function details(m){
       <h2 id="modal-title">${attr(label(m))}</h2>
       ${m.fi?'<div class="original">'+attr(m.title)+'</div>':''}${meta(m)}
       ${blurbs[m.id]?'<p class="plot">'+attr(blurbs[m.id])+'</p>':''}
-      <div class="actions source-actions">${play}${vidPlayer.button(m)}${listButton(m)}</div>
+      <div class="actions source-actions">${play}${provider||vidPlayer.button(m)}${listButton(m)}</div>
+      ${provider?`<p class="note">Disney+ vaatii tilauksen. <button class="textlink" data-vs="${m.id}">${vidPlayer.identifier(m)?'VidSrc':'Hae VidSrcistä'}</button></p>`:''}
       <p class="note vs-info">VidSrc voi avata mainoksia tai ohjata toiselle sivulle. <button class="textlink" data-identify="${m.id}">Vaihda tunniste</button></p>
       ${vidPlayer.picker(m)}
       ${m.episodes?.length?episodeBlock:''}
       ${free(m)&&!m.series?'<div class="between credit"><strong>'+source(m)+'</strong>'+sourceLink(m)+'</div>':''}
       ${m.yle||m.episodes?.[0]?.yle?'<p class="note">'+(m.yle&&expiry(m)?expiry(m)+'. ':'')+'Yle Areena voi vaatia kirjautumisen tai rajoittaa katselua alueen mukaan.</p>':''}
       ${!m.episodes?.length?episodeBlock:''}
+      ${other?`<a class="textlink" href="#nimike/${other.id}">${attr(label(other))} (${other.year})${icon('right')}</a>`:''}
       ${watchOptions(m)}
       ${info}
       ${trailer}
